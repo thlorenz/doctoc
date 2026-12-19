@@ -14,7 +14,7 @@
 - `doctoc.js` is the CLI entry point that parses flags and delegates to the transform helpers.
 - Core logic lives in `lib/`, including `lib/transform.js` for TOC generation, `lib/file.js` for recursive markdown discovery, and `lib/get-html-headers.js` for HTML heading support.
 - Tests sit in `test/`; each `test/*.js` file is a Tap script, with markdown fixtures under `test/fixtures/`.
-- Continuous integration is defined in `.github/workflows/node.js.yml`, running installs and tests across Node 14.x, 16.x, 18.x, 20.x, and 22.x.
+- Continuous integration is defined in `.github/workflows/node.js.yml`, running installs and tests across Node 20.x, 22.x, 24.x, and 26.x.
 - `package.json` (and `package-lock.json`) tracks dependencies and the `npm test` script; treat it as the source of truth for tool versions.
 - `README.md` documents user-facing behavior and options; align any feature work with the explanations there.
 
