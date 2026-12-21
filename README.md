@@ -354,7 +354,7 @@ specified](#renderers).
 
 ### Ignoring individual files
 
-In order to ignore a specific file when running `doctoc` on an entire directory, just add `<!-- DOCTOC SKIP -->` to the top of the file you wish to ignore.
+In order to ignore a specific file when running `doctoc` on an entire directory, just add `<!-- DOCTOC SKIP -->` on its own line at the top of the file. If the file starts with YAML front matter, put the comment on the line after the closing `---`.
 
 ### Exclude Heading
 

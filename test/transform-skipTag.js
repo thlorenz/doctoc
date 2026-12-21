@@ -16,6 +16,13 @@ test('\nskip tag non first line transform', function (t) {
   t.end()
 });
 
+test('skip tag after YAML front matter with CRLF line endings', function (t) {
+  var content = ['---', 'title: Example', '---', '<!-- DOCTOC SKIP -->', '# Heading', ''].join('\r\n');
+
+  t.equal(transform(content).transformed, false, 'leaves the document unchanged')
+  t.end()
+});
+
 test('\nskip tag first line transform', function (t) {
   var content = require('fs').readFileSync(__dirname + '/fixtures/readme-with-firstline-skipTag.md', 'utf8');
   var transformedContent = transform(content);
