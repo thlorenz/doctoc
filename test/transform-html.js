@@ -85,3 +85,21 @@ test('\ngiven a file with benign backticks', function (t) {
 
   t.end()
 })
+
+test('\ngiven html headers whose text contains regular expression characters', function (t) {
+  var content = '## First\n\n## Second\n\n<div>\n<h2>Third (beta)</h2>\n</div>\n\n<h2>C++</h2>\n';
+  var headers = transform(content);
+
+  t.same(
+      headers.toc.split('\n')
+    , [ '**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*',
+        '',
+        '- [First](#first)',
+        '- [Second](#second)',
+        '- [Third (beta)](#third-beta)',
+        '- [C++](#c)',
+        '' ]
+    , 'treats the header text literally and keeps the document order'
+  )
+  t.end()
+})
