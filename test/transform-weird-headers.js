@@ -131,3 +131,59 @@ test('\nrandom md characters', function (t) {
 
   t.end()
 })
+
+test('counts repeated headings by their own anchor when the title contains #', function (t) {
+  var headers = transform('## C# basics\n\n## F# basics\n\n## Fixes #1\n\n## Closes #1\n\n## C# basics\n');
+
+  t.same(
+      headers.toc.split('\n').slice(2, -1)
+    , [ '- [C# basics](#c-basics)',
+        '- [F# basics](#f-basics)',
+        '- [Fixes #1](#fixes-1)',
+        '- [Closes #1](#closes-1)',
+        '- [C# basics](#c-basics-1)' ]
+  )
+
+  t.end()
+})
+
+function anchors(content, mode) {
+  return transform(content, mode, undefined, undefined, undefined, undefined, true).toc.split('\n').slice(1, -1);
+}
+
+test('skips a suffixed anchor that another heading already has', function (t) {
+  var content = '## Foo\n\n## Foo\n\n## Foo-1\n\n## Foo\n';
+
+  ['github.com', 'gitlab.com'].forEach(function (mode) {
+    t.same(
+        anchors(content, mode)
+      , [ '- [Foo](#foo)',
+          '- [Foo](#foo-1)',
+          '- [Foo-1](#foo-1-1)',
+          '- [Foo](#foo-2)' ]
+      , mode
+    )
+  })
+
+  // Node.js does not check suffixed anchors
+  t.same(
+      anchors('## Foo\n\n## Foo\n\n## Foo_1\n', 'nodejs.org')
+    , [ '- [Foo](#foo)', '- [Foo](#foo_1)', '- [Foo_1](#foo_1)' ]
+  )
+
+  t.end()
+})
+
+test('does not let an HTML id push a suffix further, nor loop on a repeated custom id', function (t) {
+  t.same(
+      anchors('<h2 id="foo-1">Bar</h2>\n\n## Foo\n\n## Foo\n')
+    , [ '- [Bar](#foo-1)', '- [Foo](#foo)', '- [Foo](#foo-1)' ]
+  )
+
+  t.same(
+      anchors('## A {#x}\n\n## A {#x}\n')
+    , [ '- [A](#x)', '- [A](#x)' ]
+  )
+
+  t.end()
+})
