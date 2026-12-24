@@ -131,3 +131,18 @@ test('\nrandom md characters', function (t) {
 
   t.end()
 })
+
+test('counts repeated headings by their own anchor when the title contains #', function (t) {
+  var headers = transform('## C# basics\n\n## F# basics\n\n## Fixes #1\n\n## Closes #1\n\n## C# basics\n');
+
+  t.same(
+      headers.toc.split('\n').slice(2, -1)
+    , [ '- [C# basics](#c-basics)',
+        '- [F# basics](#f-basics)',
+        '- [Fixes #1](#fixes-1)',
+        '- [Closes #1](#closes-1)',
+        '- [C# basics](#c-basics-1)' ]
+  )
+
+  t.end()
+})
