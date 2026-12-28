@@ -215,3 +215,23 @@ test('\ngiven a file with CRLF line endings and yaml frontmatter', function (t) 
 
   t.end()
 })
+
+test('\nupdating an existing toc directly after yaml frontmatter', function (t) {
+  var content = require('fs').readFileSync(__dirname + '/fixtures/readme-frontmatter-toc.md', 'utf8');
+  var res = transform(content);
+
+  t.same(res.data, content.replace('- [Old Heading](#old-heading)', '- [Heading](#heading)'), 'only changes the toc')
+  t.notOk(transform(res.data).transformed, 'does not change it again')
+
+  t.end()
+})
+
+test('\nupdating an existing toc in a file with CRLF line endings', function (t) {
+  var content = require('fs').readFileSync(__dirname + '/fixtures/readme-frontmatter-toc.md', 'utf8').replace(/\n/g, '\r\n');
+  var res = transform(content);
+
+  t.same(res.data, content.replace('- [Old Heading](#old-heading)', '- [Heading](#heading)'), 'only changes the toc')
+  t.notOk(transform(res.data).transformed, 'does not change it again')
+
+  t.end()
+})
