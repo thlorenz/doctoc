@@ -155,5 +155,13 @@ test('transforming list with skipping level', function (t) {
   });
 
   t.same(transformedContent.toc, contents, 'generates correct toc contents');
+
+  var labels = { lowercase: 'a.b.a.b.', uppercase: 'A.B.A.B.', roman: 'I.II.I.II.' };
+  Object.keys(labels).forEach(function (style) {
+    var result = transform(content, null, null, null, null, null, null, null, null, null, null, {
+      toc: { list: { style: style, format: 'ordered' } }
+    });
+    t.ok(result.toc.includes(labels[style] + ' [Example 2](#example-2)'), style + ' fills skipped levels');
+  });
   t.end();
 });
