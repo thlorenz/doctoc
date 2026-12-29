@@ -281,6 +281,8 @@ The supported options are:
  - `roman`: the list items are identified using roman numerals ie `I.III.I`.
  - `uppercase`: the list items are identified using uppercase letters ie `A.C.A`.
 
+When headings skip a level, ordered lists fill the missing level with the first label of the selected style. For example, an H1 followed by an H3 produces `1.1.1.` or `a.a.a.` for the H3.
+
 #### TOC Items
 
 ##### Item Symbol
